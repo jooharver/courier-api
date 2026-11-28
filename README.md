@@ -1,59 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Courier API - Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API sederhana untuk manajemen Kurir (Courier). Project ini dibuat sebagai bentuk pemenuhan kualifikasi *Technical Test*, dibangun menggunakan **Laravel 11** dengan arsitektur yang bersih, *best practices*, dan *automated testing*.
 
-## About Laravel
+## 🚀 Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sesuai dengan *brief requirements*, project ini telah mengimplementasikan:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Database & Pemodelan:** Pembuatan tabel master data Kurir/Courier. Selain nama dan level (1-5), ditambahkan juga kolom relevan seperti nomor telepon dan pelat kendaraan.
+2. **Fungsi CRUD Utama:** Implementasi lengkap untuk controller index, show, store, update, dan destroy.
+3. **Controller Index Lanjutan:**
+  - Menampilkan hasil dengan Pagination.
+  - *Default sorting* (pengurutan) berdasarkan nama kurir.
+  - Opsi *override sorting* dari *frontend* berdasarkan tanggal didaftarkan (`?sort=created_at`).
+  - Pencarian adaptif memecah kata (contoh: request `?search=budi agung` akan *match* dengan "Budiono Hadi Agung").
+  - Filter multikriteria untuk menampilkan level tertentu saja (contoh: `?level=2,3`).
+4. **Controller Show:** Mengembalikan seluruh detail data spesifik dari satu kurir yang dipilih.
+5. **Controller Store & Update (Validasi):** Menggunakan `FormRequest` terpisah untuk validasi input yang komprehensif (termasuk validasi wajib rentang level 1-5) yang telah lulus *Feature Test* untuk memastikan data benar-benar tersimpan ke database.
+6. **Controller Destroy:** Menghapus data kurir yang telah lulus *Feature Test* untuk memastikan data benar-benar hilang dari database.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Persyaratan Sistem
 
-## Learning Laravel
+- PHP >= 8.2
+- Composer
+- (Tidak perlu menginstal MySQL/PostgreSQL, project ini sudah dikonfigurasi menggunakan **SQLite** untuk kemudahan pengujian).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 📥 Panduan Instalasi & Setup
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Ikuti langkah-langkah berikut untuk menjalankan project ini di komputer lokal:
 
-## Laravel Sponsors
+**1. Clone Repository**
+```bash
+git clone https://github.com/jooharver/courier-api.git
+cd courier-api
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**2. Install Dependencies**
+```bash
+composer install
+```
 
-### Premium Partners
+**3. Setup Environment**
+Duplikat file konfigurasi dan hasilkan *application key*:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+*(Catatan: `.env.example` sudah diset otomatis ke `DB_CONNECTION=sqlite`, tidak perlu mengubah konfigurasi database).*
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**4. Jalankan Migrasi dan Seeder**
+Jalankan perintah berikut untuk membuat struktur tabel dan mengisi data *dummy* kurir:
+```bash
+php artisan migrate --seed
+```
 
-## Contributing
+> ⚠️ **PENTING - Pertanyaan Terminal:**
+> Karena menggunakan SQLite, saat menjalankan perintah migrasi di atas, terminal mungkin akan memunculkan pertanyaan berikut:
+> `The SQLite database does not exist: database/database.sqlite. Would you like to create it? (yes/no) [yes]:`
+> **Ketik `yes` atau cukup tekan `Enter`** untuk mengizinkan Laravel membuat file database secara otomatis.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🧪 Menjalankan Automated Test (PHPUnit)
 
-## Code of Conduct
+Project ini memiliki *test coverage* untuk memastikan semua instruksi dari *brief* terpenuhi secara sistem. Untuk menjalankan *test*, gunakan perintah:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test
+```
+*Pastikan semua indikator berwarna hijau (PASS).*
 
-## Security Vulnerabilities
+![Hasil Test PHPUnit](public/docs/courier-api-test-result.png)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📡 Dokumentasi API (Endpoints)
 
-## License
+Base URL: `http://localhost:8000/api/couriers`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Method | Endpoint | Deskripsi | Query Params / Body |
+|---|---|---|---|
+| `GET` | `/` | Mengambil semua data kurir | `?search=nama`, `?level=1,2`, `?sort=created_at` |
+| `POST` | `/` | Menambah kurir baru | JSON Body: `name`, `phone_number`, `vehicle_plate`, `level` (1-5) |
+| `GET` | `/{id}` | Mengambil detail 1 kurir | - |
+| `PUT` | `/{id}` | Mengupdate data kurir | JSON Body: `name`, `phone_number`, `vehicle_plate`, `level` |
+| `DELETE` | `/{id}` | Menghapus data kurir | - |
